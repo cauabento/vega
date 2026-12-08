@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vega – assistente de voz para Windows</title>
+<meta name="claude:search" content="Site de download do Vega, um assistente de voz em português para Windows 10 e 11. Mostra o que ele faz, lista de comandos por categoria em abas, passo a passo de instalação, requisitos, privacidade e perguntas frequentes. Visual escuro azul-marinho com barras de áudio animadas. Parecido com um Jarvis ou uma Alexa para o computador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f3f6fd; --panel:#e4eafa; --text:#14213f; --muted:#51608a;
+  --accent:#0a7fa6; --accent-ink:#ffffff; --warm:#a86100; --line:#c9d3ee;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101830; --panel:#182444; --text:#e8efff; --muted:#9aa7c9;
+    --accent:#4fd8ff; --accent-ink:#101830; --warm:#ffc46b; --line:#26365f;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101830; --panel:#182444; --text:#e8efff; --muted:#9aa7c9;
+  --accent:#4fd8ff; --accent-ink:#101830; --warm:#ffc46b; --line:#26365f;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 Figtree,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--warm);outline-offset:3px;border-radius:6px}
+
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;align-items:center;padding:1.1rem 0}
+nav b{font:700 1.3rem "Bricolage Grotesque",system-ui,sans-serif;margin-right:auto}
+nav a{color:var(--muted);text-decoration:none;font-size:.97rem}
+nav a:hover{color:var(--accent)}
+
+.hero{padding:2.5rem 0 3.5rem}
+.hero h1{font-size:clamp(4.5rem,18vw,9.5rem);font-weight:700;letter-spacing:-.04em}
+.bars{display:flex;align-items:center;gap:6px;height:84px;margin:1.25rem 0 1.5rem}
+.bars i{display:block;width:6px;border-radius:6px;background:var(--accent);height:10px;animation:onda 1.3s ease-in-out infinite}
+.bars i:nth-child(3n){background:var(--warm)}
+@keyframes onda{0%,100%{height:8px}50%{height:var(--h)}}
+.lead{font-size:clamp(1.2rem,3.2vw,1.55rem);max-width:30ch;margin:0 0 2rem}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font:600 1.1rem Figtree,system-ui,sans-serif;text-decoration:none;padding:.95rem 1.7rem;border-radius:999px}
+.btn:hover{filter:brightness(1.08)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.3rem 0 0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:.25rem .8rem;color:var(--muted);font-size:.93rem}
+
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(1.8rem,5vw,2.5rem);margin-bottom:.6rem}
+.sub{color:var(--muted);max-width:46ch;margin:0 0 2rem}
+
+.chat{display:grid;gap:.6rem;max-width:36rem}
+.chat p{margin:0;padding:.7rem 1rem;border-radius:1rem;max-width:88%}
+.eu{justify-self:end;background:var(--panel);border-bottom-right-radius:.3rem}
+.vega{justify-self:start;border:1px solid var(--line);color:var(--accent);border-bottom-left-radius:.3rem}
+
+.duo{display:grid;gap:2.5rem;grid-template-columns:1fr}
+@media (min-width:52rem){.duo{grid-template-columns:1fr 1fr;align-items:start}}
+.duo h3{font-size:1.35rem;margin-bottom:.4rem}
+.duo p{margin:0 0 1.4rem;color:var(--muted);max-width:42ch}
+
+/* Abas de comandos */
+.abas{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.abas button{font:600 .98rem Figtree,system-ui,sans-serif;background:var(--panel);color:var(--text);border:0;border-radius:12px;padding:.6rem 1.1rem;cursor:pointer}
+.abas button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.lista{display:grid;gap:.5rem;max-width:44rem}
+.lista div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1.5rem;background:var(--panel);padding:.75rem 1rem;border-radius:10px}
+.lista b{color:var(--accent);font-weight:600}
+.lista span{color:var(--muted)}
+.sites{display:flex;flex-wrap:wrap;gap:.5rem;max-width:44rem}
+.sites span{background:var(--panel);padding:.45rem .9rem;border-radius:10px}
+
+ol{list-style:none;margin:0;padding:0;display:grid;gap:1.4rem;counter-reset:p}
+ol li{counter-increment:p;padding-left:3.2rem;position:relative;max-width:42rem}
+ol li::before{content:counter(p);position:absolute;left:0;top:-.1rem;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--panel);color:var(--accent);font:700 1.1rem "Bricolage Grotesque",system-ui,sans-serif;display:grid;place-items:center}
+ol strong{display:block;font-weight:600}
+ol span{color:var(--muted)}
+
+dl{margin:0;max-width:44rem;border-top:1px solid var(--line)}
+dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1.5rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+dt{color:var(--muted)} dd{margin:0;font-weight:500}
+
+details{border-top:1px solid var(--line);padding:1rem 0;max-width:44rem}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:.7rem 0 0;color:var(--muted)}
+
+.final{text-align:left}
+footer{padding:2rem 0 3.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+/* Acabamento */
+.hero{padding:2rem 0 4.5rem}
+.hero-grid{display:grid;gap:3rem;align-items:center}
+@media (min-width:56rem){.hero-grid{grid-template-columns:1.05fr .95fr}}
+.hero h1{font-size:clamp(5.2rem,21vw,11.5rem);letter-spacing:-.055em;line-height:.9;margin-bottom:1.2rem}
+.lead{font-size:clamp(1.3rem,3.4vw,1.75rem);max-width:22ch;line-height:1.3;margin-bottom:2rem}
+.btn{box-shadow:0 10px 28px -12px var(--accent);transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-2px)}
+.chips li{background:var(--panel);border-color:transparent}
+
+.app{margin:0;border-radius:18px;overflow:hidden;background:#101830;border:1px solid #26365f;color:#e8efff;box-shadow:0 34px 70px -28px rgba(10,127,166,.6)}
+.titulo{padding:.6rem 1rem;background:#0b1226;font-size:.85rem;color:#9aa7c9}
+.corpo{padding:1.4rem 1.3rem 1.5rem;text-align:center}
+.nome{font:500 2.3rem "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.03em}
+.status{color:#4fd8ff;font-size:.95rem}
+.app .bars{justify-content:center;gap:4px;height:90px;margin:1rem 0}
+.app .bars i{width:4px;background:#4fd8ff}
+.app .bars i:nth-child(3n){background:#ffc46b}
+.conv{background:#182444;border-radius:12px;padding:1rem;display:grid;gap:.5rem;text-align:left}
+.conv p{margin:0;padding:0;border:0;background:none;border-radius:0;max-width:none;font-size:.97rem}
+.conv .eu{justify-self:end;text-align:right;color:#e8efff}
+.conv .vega{color:#4fd8ff}
+
+section{padding:4.5rem 0}
+section h2{font-size:clamp(2.2rem,6vw,3.4rem);letter-spacing:-.035em;margin-bottom:.8rem}
+.sub{font-size:1.1rem}
+main>section:first-child .wrap{display:grid;grid-template-columns:1fr;column-gap:3.5rem}
+@media (min-width:52rem){main>section:first-child .wrap{grid-template-columns:1fr 1fr}main>section:first-child .chat{grid-column:2;grid-row:1/span 2}}
+.chat p{font-size:1.02rem}
+
+.duo h3{border-top:1px solid var(--line);padding-top:1.1rem;font-size:1.3rem;margin-bottom:.5rem}
+.duo p{font-size:1rem}
+
+#comandos{background:var(--panel);border-top:0}
+#comandos .abas button{background:var(--bg)}
+#comandos .abas button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+#comandos .lista div,#comandos .sites span{background:var(--bg)}
+.lista div{padding:.9rem 1.1rem;border-radius:12px}
+.lista b{font-size:1.05rem}
+.abas button{transition:background .15s}
+
+ol li::before{background:var(--accent);color:var(--accent-ink);width:2.3rem;height:2.3rem}
+ol li:not(:last-child)::after{content:"";position:absolute;left:1.15rem;top:2.6rem;bottom:-1.3rem;width:2px;background:var(--line)}
+ol li strong{font-size:1.15rem}
+
+#requisitos{background:var(--panel);border-top:0}
+#requisitos dl,#requisitos dl div{border-color:var(--line)}
+dd{font-size:1.05rem}
+
+details{padding:1.2rem 0}
+summary{font-size:1.1rem}
+
+footer{border-top:0;text-align:left}
+@media (prefers-reduced-motion:reduce){.bars i{animation:none;height:var(--h)}html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Seções">
+    <b>Vega</b>
+    <a href="#recursos">Recursos</a>
+    <a href="#comandos">Comandos</a>
+    <a href="#instalar">Como começar</a>
+    <a href="#requisitos">Requisitos</a>
+    <a href="#privacidade">Privacidade</a>
+    <a href="#perguntas">Perguntas</a>
+  </nav>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+  <div class="hero-text">
+    <h1>Vega</h1>
+    <p class="lead">Fale com o seu computador em português e ele obedece.</p>
+    <!-- Troque o endereço abaixo pelo link do seu download -->
+    <a class="btn" data-baixar href="#instalar" rel="noopener">Baixar Vega para Windows</a>
+    <ul class="chips">
+      <li>Grátis</li><li>Windows 10 e 11</li><li>Cerca de 48 MB</li><li>Não precisa instalar</li>
+    </ul>
+  </div>
+  <figure class="app" aria-label="Janela do Vega">
+    <div class="titulo">Vega</div>
+    <div class="corpo">
+      <div class="nome">Vega</div>
+      <div class="status">Ouvindo você</div>
+      <div class="bars" aria-hidden="true" id="barras"></div>
+      <div class="conv">
+        <p class="eu">Vega, abrir o YouTube</p>
+        <p class="vega">Abrindo youtube</p>
+        <p class="eu">Vega, tirar print</p>
+        <p class="vega">Tela capturada.</p>
+      </div>
+    </div>
+  </figure>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>É só chamar pelo nome</h2>
+    <p class="sub">Diga “Vega” e depois o que você quer. Ele responde falando e mostra tudo na janela.</p>
+    <div class="chat">
+      <p class="eu">Vega, que horas são?</p>
+      <p class="vega">Agora são 14:32</p>
+      <p class="eu">Vega, tocar Legião Urbana</p>
+      <p class="vega">Tocando Legião Urbana</p>
+      <p class="eu">Vega, previsão do tempo em Recife</p>
+      <p class="vega">Em Recife faz 28 graus. Hoje, mínima de 24, máxima de 30 e 20 por cento de chance de chuva.</p>
+      <p class="eu">Vega, anotar comprar pão</p>
+      <p class="vega">Anotado.</p>
+    </div>
+  </div>
+</section>
+
+<section id="recursos">
+  <div class="wrap">
+    <h2>O que o Vega faz</h2>
+    <p class="sub">Ele cuida das tarefas pequenas do dia, para você não tirar a mão do que está fazendo.</p>
+    <div class="duo">
+      <div>
+        <h3>Abre e fecha o que você quiser</h3>
+        <p>Sites como YouTube, Gmail e WhatsApp, programas como calculadora e Paint, e qualquer aplicativo instalado no seu Menu Iniciar. Também fecha o que ele abriu.</p>
+        <h3>Toca músicas</h3>
+        <p>Diga o nome da música e ele abre o primeiro vídeo encontrado no YouTube. Pausa, avança e volta pelo comando de voz.</p>
+        <h3>Pesquisa e dá a previsão do tempo</h3>
+        <p>Pesquisa no Google ou no YouTube e diz a temperatura, a mínima, a máxima e a chance de chuva de qualquer cidade.</p>
+      </div>
+      <div>
+        <h3>Anotações e timers</h3>
+        <p>Guarda suas anotações com data e hora num arquivo de texto no seu computador e avisa com um alarme quando o tempo do timer acabar.</p>
+        <h3>Controla o computador</h3>
+        <p>Volume, mudo, captura de tela, área de trabalho e bloqueio da tela, tudo por voz.</p>
+        <h3>Desliga com segurança</h3>
+        <p>Para desligar ou reiniciar o PC, ele sempre pede confirmação e dá 15 segundos para você cancelar.</p>
+        <h3>Voz em português do Brasil</h3>
+        <p>Responde com uma voz neural natural, e se a internet cair, usa a voz do Windows para não ficar mudo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="comandos">
+  <div class="wrap">
+    <h2>Comandos</h2>
+    <p class="sub">Comece sempre dizendo “Vega”. Por exemplo: “Vega, abrir o YouTube”.</p>
+    <div class="abas" role="tablist" aria-label="Categorias de comandos" id="abas"></div>
+    <div id="painel" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="instalar">
+  <div class="wrap">
+    <h2>Como começar</h2>
+    <p class="sub">Leva menos de um minuto.</p>
+    <ol>
+      <li><strong>Baixe o Vega.exe</strong><span>Clique no botão de download. O arquivo tem cerca de 48 MB.</span></li>
+      <li><strong>Abra o arquivo</strong><span>Não precisa instalar. Dê dois cliques e espere alguns segundos na primeira vez.</span></li>
+      <li><strong>Passe pelo aviso do Windows</strong><span>Se aparecer uma tela azul, clique em “Mais informações” e depois em “Executar assim mesmo”.</span></li>
+      <li><strong>Permita o microfone</strong><span>Se o Windows pedir, autorize o acesso ao microfone.</span></li>
+      <li><strong>Diga “Vega” e o que você precisa</strong><span>Quando o status mostrar “Ouvindo você”, é só falar.</span></li>
+    </ol>
+    <p style="margin-top:2rem"><a class="btn" data-baixar href="#instalar" rel="noopener">Baixar Vega para Windows</a></p>
+  </div>
+</section>
+
+<section id="requisitos">
+  <div class="wrap">
+    <h2>Requisitos</h2>
+    <dl>
+      <div><dt>Sistema</dt><dd>Windows 10 ou 11 (64 bits)</dd></div>
+      <div><dt>Internet</dt><dd>Necessária para entender a voz e para falar</dd></div>
+      <div><dt>Microfone</dt><dd>Qualquer um, do fone ou do notebook</dd></div>
+      <div><dt>Espaço</dt><dd>Cerca de 48 MB</dd></div>
+      <div><dt>Instalação</dt><dd>Nenhuma, é só abrir o arquivo</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="privacidade">
+  <div class="wrap">
+    <h2>Privacidade</h2>
+    <p class="sub">O Vega só escuta enquanto a janela dele está aberta. O que você fala é enviado ao serviço de reconhecimento de voz do Google para virar texto, e o que ele responde é enviado ao serviço de voz da Microsoft para virar áudio. As suas anotações ficam salvas só no seu computador, na sua pasta de usuário.</p>
+  </div>
+</section>
+
+<section id="perguntas">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <details>
+      <summary>O Windows mostrou um aviso azul. É seguro?</summary>
+      <p>Esse aviso aparece em programas novos que ainda não são conhecidos pela Microsoft. Clique em “Mais informações” e depois em “Executar assim mesmo”. O antivírus também pode reclamar na primeira vez.</p>
+    </details>
+    <details>
+      <summary>Precisa de internet?</summary>
+      <p>Sim. Entender a sua voz e falar usam a internet. Sem conexão, ele avisa na janela e continua esperando.</p>
+    </details>
+    <details>
+      <summary>Funciona em Mac, Linux ou celular?</summary>
+      <p>Por enquanto, só no Windows 10 e 11.</p>
+    </details>
+    <details>
+      <summary>Ele fica escutando o tempo todo?</summary>
+      <p>Enquanto estiver aberto, sim, mas só age quando você diz “Vega” antes do comando. Para parar, diga “Vega, desligar” ou feche a janela.</p>
+    </details>
+    <details>
+      <summary>Ele não me entende direito. O que faço?</summary>
+      <p>Fale perto do microfone, num lugar com pouco barulho, e comece sempre dizendo “Vega”. Se ele errar o nome, fale um pouco mais devagar.</p>
+    </details>
+    <details>
+      <summary>Posso abrir o Vega junto com o Windows?</summary>
+      <p>Pode. Aperte as teclas Windows e R, digite shell:startup e coloque um atalho do Vega.exe na pasta que abrir.</p>
+    </details>
+    <details>
+      <summary>Posso pedir um comando novo ou um site que ele não conhece?</summary>
+      <p>O Vega abre qualquer programa instalado no seu Menu Iniciar. Para sites que ele não conhece, peça “Vega, pesquisar” e o nome do site.</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap final">Vega, um assistente de voz em português feito com Python.</div>
+</footer>
+
+<script>
+(function(){
+  // Link do download: troque aqui e todos os botões mudam
+  var LINK_DOWNLOAD = "https://github.com/cauabento/vega/releases/latest/download/Vega.exe";
+  document.querySelectorAll('[data-baixar]').forEach(function(a){ a.href = LINK_DOWNLOAD; });
+
+  var caixa=document.getElementById('barras'),i,b,d;
+  for(i=0;i<31;i++){
+    b=document.createElement('i');
+    d=1-Math.abs(i-15)/17;
+    b.style.setProperty('--h',(12+64*d*(0.55+0.45*Math.abs(Math.sin(i*0.9))))+'px');
+    b.style.animationDelay=(i*0.07)+'s';
+    caixa.appendChild(b);
+  }
+
+  var CMD={
+    "Abrir e fechar":[["abrir o YouTube","Abre um site"],["abrir a calculadora","Abre um programa"],["fechar a calculadora","Fecha um item"],["fechar tudo","Fecha o que o Vega abriu"]],
+    "Internet":[["pesquisar receita de bolo","Pesquisa no Google"],["pesquisar gatos no YouTube","Pesquisa no YouTube"],["tocar + nome da música","Toca no YouTube"],["previsão do tempo em Recife","Tempo de uma cidade"]],
+    "Som e música":[["aumentar o volume","Volume mais alto"],["diminuir o volume","Volume mais baixo"],["mudo","Liga ou desliga o som"],["pausar / continuar","Controla a música"],["próxima música","Avança a faixa"],["música anterior","Volta a faixa"]],
+    "Ajudante":[["que horas são","Diz as horas"],["que dia é hoje","Diz a data"],["quanto é 25 vezes 4","Faz contas"],["anotar comprar pão","Salva uma anotação"],["abrir anotações","Mostra as anotações"],["me avise em 5 minutos","Cria um timer"],["contar uma piada","Conta uma piada"]],
+    "Computador":[["tirar print","Captura a tela"],["mostrar a área de trabalho","Minimiza as janelas"],["bloquear o computador","Bloqueia a tela"],["desligar o computador","Pede confirmação"],["reiniciar o computador","Pede confirmação"],["confirmar / cancelar","Responde ao pedido"],["desligar","Fecha só o Vega"]],
+    "Sites":["YouTube","Google","Gmail","Instagram","Facebook","WhatsApp","TikTok","Twitter","Netflix","Spotify","Twitch","Discord","Roblox","Wikipedia","Amazon","Mercado Livre","GitHub","ChatGPT"],
+    "Programas":["Calculadora","Bloco de Notas","Steam","Discord","Paint","Explorador de Arquivos","Gerenciador de Tarefas","Configurações","Câmera"]
+  };
+  var abas=document.getElementById('abas'),painel=document.getElementById('painel'),botoes=[];
+
+  function mostrar(nome){
+    botoes.forEach(function(x){ x.setAttribute('aria-selected', x.textContent===nome ? 'true':'false'); });
+    painel.innerHTML='';
+    var dados=CMD[nome],caixa;
+    if(nome==='Sites'||nome==='Programas'){
+      var p=document.createElement('p'); p.className='sub';
+      p.textContent='Diga “Vega, abrir” e o nome.'; painel.appendChild(p);
+      caixa=document.createElement('div'); caixa.className='sites';
+      dados.forEach(function(t){ var s=document.createElement('span'); s.textContent=t; caixa.appendChild(s); });
+    } else {
+      caixa=document.createElement('div'); caixa.className='lista';
+      dados.forEach(function(par){
+        var l=document.createElement('div'),f=document.createElement('b'),e=document.createElement('span');
+        f.textContent='“'+par[0]+'”'; e.textContent=par[1]; l.appendChild(f); l.appendChild(e); caixa.appendChild(l);
+      });
+    }
+    painel.appendChild(caixa);
+  }
+  Object.keys(CMD).forEach(function(nome){
+    var b=document.createElement('button'); b.type='button'; b.setAttribute('role','tab'); b.textContent=nome;
+    b.addEventListener('click',function(){ mostrar(nome); });
+    abas.appendChild(b); botoes.push(b);
+  });
+  mostrar('Abrir e fechar');
+})();
+</script>
+</body>
+</html>
