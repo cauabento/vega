@@ -1,0 +1,5 @@
+comtypes
+edge-tts
+pyttsx3
+SpeechRecognition
+pyaudio
