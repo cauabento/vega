@@ -2,8 +2,7 @@
 
 Assistente de voz em português para Windows. Você diz **"Vega"** e o que precisa, e ele abre sites e programas, toca músicas, pesquisa, faz contas, cria timers, controla o volume e muito mais.
 
-<!-- Adicione aqui uma captura de tela ou um GIF curto do app funcionando: -->
-<!-- ![Vega](docs/vega.png) -->
+<img width="1600" height="900" alt="vega" src="https://github.com/user-attachments/assets/6a50a4f6-2a6b-403d-a40c-006e12c31f1e" />
 
 **Baixar o programa pronto:** [Vega.exe (última versão)](https://github.com/cauabento/vega/releases/latest/download/Vega.exe)
 
