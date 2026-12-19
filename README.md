@@ -74,3 +74,7 @@ O arquivo fica em `dist/Vega.exe`.
 ## Autor
 
 Feito por **[Cauã Bento]** ([@cauabento](https://github.com/cauabento)).
+
+## Licença
+
+Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
