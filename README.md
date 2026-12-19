@@ -6,6 +6,10 @@ Assistente de voz em português para Windows. Você diz **"Vega"** e o que preci
 
 **Baixar o programa pronto:** [Vega.exe (última versão)](https://github.com/cauabento/vega/releases/latest/download/Vega.exe)
 
+> **Aviso de segurança:** o Windows (SmartScreen) ou o antivírus pode alertar ao abrir o `Vega.exe`. Isso é um falso positivo comum em programas feitos em Python e empacotados com PyInstaller, ainda mais quando o arquivo não tem assinatura digital. O código-fonte é aberto e está todo neste repositório. Se preferir não confiar no executável, você pode [rodar pelo código](#como-rodar-pelo-código) ou [gerar o `.exe` você mesmo](#gerar-o-executável).
+>
+> Se o SmartScreen aparecer, clique em **Mais informações** e depois em **Executar assim mesmo**.
+
 ## O que ele faz
 
 | Categoria | Exemplos de comandos |
